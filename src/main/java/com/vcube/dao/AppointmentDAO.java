@@ -7,35 +7,30 @@ import java.sql.ResultSet;
 import com.vcube.utility.DBConnection;
 
 public class AppointmentDAO {
-	
-	 public ResultSet getAllAppointments() throws Exception {
-	        Connection con = DBConnection.getConnection();
-	        return con.prepareStatement("SELECT * FROM appointment").executeQuery();
-	    }
-	 
-	 public ResultSet getAllAppointmentsDetailed() {
 
-		    try {
-		        Connection con = DBConnection.getConnection();
+	public ResultSet getAllAppointments() throws Exception {
+		Connection con = DBConnection.getConnection();
+		return con.prepareStatement("SELECT * FROM appointment").executeQuery();
+	}
 
-		        PreparedStatement ps = con.prepareStatement(
-		            "SELECT a.appointment_id, a.appointment_status, a.booking_date, " +
-		            "p.name AS patient_name, " +
-		            "d.name AS doctor_name " +
-		            "FROM appointment a " +
-		            "JOIN patient p ON a.patient_id = p.patient_id " +
-		            "JOIN doctor d ON a.doctor_id = d.doctor_id " +
-		            "ORDER BY a.booking_date DESC"
-		        );
+	public ResultSet getAllAppointmentsDetailed() {
 
-		        return ps.executeQuery();
+		try {
+			Connection con = DBConnection.getConnection();
 
-		    } catch (Exception e) {
-		        e.printStackTrace();
-		    }
+			PreparedStatement ps = con
+					.prepareStatement("SELECT a.appointment_id, a.appointment_status, a.booking_date, "
+							+ "p.name AS patient_name, " + "d.name AS doctor_name " + "FROM appointment a "
+							+ "JOIN patient p ON a.patient_id = p.patient_id "
+							+ "JOIN doctor d ON a.doctor_id = d.doctor_id " + "ORDER BY a.booking_date DESC");
 
-		    return null;
+			return ps.executeQuery();
+
+		} catch (Exception e) {
+			e.printStackTrace();
 		}
 
+		return null;
+	}
 
 }

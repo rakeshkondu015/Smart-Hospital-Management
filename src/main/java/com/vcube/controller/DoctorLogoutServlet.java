@@ -9,12 +9,11 @@ import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/DoctorLogoutServlet")
 public class DoctorLogoutServlet {
-   
-	 protected void doGet(HttpServletRequest req, HttpServletResponse res)
-	            throws ServletException, IOException {
 
-	        req.getSession().invalidate();
-	        res.sendRedirect("doctorLogin.jsp");
-	    }
-	
+	protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+
+		req.getSession().invalidate();
+		res.sendRedirect("doctorLogin.jsp");
+	}
+
 }

@@ -10,22 +10,18 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-
 @WebServlet("/DoctorStatusServlet")
-public class DoctorStatusServlet extends HttpServlet{
-  
-	
-	 protected void doGet(HttpServletRequest req, HttpServletResponse res)
-	            throws ServletException, IOException {
+public class DoctorStatusServlet extends HttpServlet {
 
-	        int id = Integer.parseInt(req.getParameter("id"));
-	        String status = req.getParameter("status");
+	protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
-	        String newStatus = status.equals("ACTIVE") ? "INACTIVE" : "ACTIVE";
-	        new DoctorDAO().updateStatus(id, newStatus);
+		int id = Integer.parseInt(req.getParameter("id"));
+		String status = req.getParameter("status");
 
-	        res.sendRedirect("viewDoctors.jsp");
-	    }
-	
-	
+		String newStatus = status.equals("ACTIVE") ? "INACTIVE" : "ACTIVE";
+		new DoctorDAO().updateStatus(id, newStatus);
+
+		res.sendRedirect("viewDoctors.jsp");
+	}
+
 }

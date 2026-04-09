@@ -1,13 +1,10 @@
 package com.vcube.model;
 
 public class Department {
-	
-    private int departmentId;
-	
+
+	private int departmentId;
+
 	private String departmentName;
-	
-	
-	
 
 	public Department(int departmentId, String departmentName) {
 		super();
@@ -16,7 +13,7 @@ public class Department {
 	}
 
 	public Department() {
-		
+
 	}
 
 	public int getDepartmentId() {
@@ -34,8 +31,5 @@ public class Department {
 	public void setDepartmentName(String departmentName) {
 		this.departmentName = departmentName;
 	}
-	
-	
 
 }
-

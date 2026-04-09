@@ -12,22 +12,20 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
-
 @WebServlet("/AddSlotServlet")
-public class AddSlotServlet extends HttpServlet{
-	 protected void doPost(HttpServletRequest req, HttpServletResponse res)
-	            throws ServletException, IOException {
+public class AddSlotServlet extends HttpServlet {
+	protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
-	        HttpSession session = req.getSession();
-	        int doctorId = (int) session.getAttribute("doctorId");
+		HttpSession session = req.getSession();
+		int doctorId = (int) session.getAttribute("doctorId");
 
-	        Slot s = new Slot();
-	        s.setDoctorId(doctorId);
-	        s.setSlotDate(req.getParameter("slotDate"));
-	        s.setStartTime(req.getParameter("startTime"));
-	        s.setEndTime(req.getParameter("endTime"));
+		Slot s = new Slot();
+		s.setDoctorId(doctorId);
+		s.setSlotDate(req.getParameter("slotDate"));
+		s.setStartTime(req.getParameter("startTime"));
+		s.setEndTime(req.getParameter("endTime"));
 
-	        new SlotDAO().addSlot(s);
-	        res.sendRedirect("manageSlots.jsp");
-	    }
+		new SlotDAO().addSlot(s);
+		res.sendRedirect("manageSlots.jsp");
+	}
 }

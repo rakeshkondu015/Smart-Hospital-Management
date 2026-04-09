@@ -81,7 +81,9 @@
                            id = "email"
                            class="form-control"
                            placeholder="Enter Email"
+                          
                            required>
+                           <label id="emailError"></label>
                 </div>
 
                 <!-- Password -->
@@ -89,19 +91,25 @@
                     <label><i class="fa fa-lock"></i> Password</label>
                     <input type="password"
                            name="password"
+                           id ="password"
                            class="form-control"
                            placeholder="Create Password"
+                           onblur="checkpassword()"
                            required>
                 </div>
                 
-                 <!-- Password -->
+                 <!--Confirm Password -->
                 <div class="form-group">
                     <label><i class="fa fa-lock"></i>Confirm Password</label>
                     <input type="password"
                            name="confirm password"
                            class="form-control"
-                           placeholder="Confirm Password"
-                           required>
+                           id ="confirmpassword"
+                           placeholder="ConfirmPassword"
+                           onblur="checkpassword()"
+                          
+                           >
+                            <label id="pwdcheck"></label>
                 </div>
 
                 <!-- Phone -->
@@ -109,8 +117,9 @@
                     <label><i class="fa fa-phone"></i> Phone</label>
                     <input type="text"
                            name="phone"
+                           id="phone"
                            class="form-control"
-                           placeholder="Enter Phone Number">
+                           placeholder="Enter Phone Number" maxlength=10 required>
                 </div>
 
                 <!-- Gender -->
@@ -160,6 +169,8 @@
 
 document.getElementById("name").addEventListener("keypress",onlyChars);
 
+document.getElementById("phone").addEventListener("keypress",onlyNums);
+document.getElementById("email").addEventListener("blur", validateEmail);
 
 function onlyChars(event){
 	var ch = event.which;
@@ -169,6 +180,60 @@ function onlyChars(event){
 	}
 	
 }
+function validateEmail() {
+
+    var email = document.getElementById("email").value;
+    var error = document.getElementById("emailError");
+
+    // Email Regular Expression
+    var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (email === "") {
+        error.innerHTML = "Email is Required";
+        error.style.color = "red";
+    }
+    else if (!pattern.test(email)) {
+        error.innerHTML = "Enter Valid Email Address";
+        error.style.color = "red";
+    }
+    else {
+        error.innerHTML = "Valid Email ✓";
+        error.style.color = "green";
+    }
+}
+
+
+
+
+function onlyNums(event){
+	var ch = event.which;
+	
+	if(!((ch==8) || (ch>=48 && ch<=57))){
+		event.preventDefault();
+	} 
+}
+
+function checkpassword(){
+	var password = document.getElementById("password").value;
+	var confirmpassword = document.getElementById("confirmpassword").value;
+	
+	if(password =="" || confirmpassword==""){
+        document.getElementById("pwdcheck").innerHTML="Password & confirm Password Required";
+        document.getElementById("pwdcheck").style.color="red";
+      }
+	else if (password == confirmpassword) {
+        document.getElementById("pwdcheck").innerHTML =
+            "Passwords Matched ✓";
+        document.getElementById("pwdcheck").style.color = "green";
+    } 
+      else{
+
+          document.getElementById("pwdcheck").innerHTML="Password & Confirm Password are Not Matching";
+          document.getElementById("pwdcheck").style.color="red";
+        }
+
+      }	
+
 
 
 

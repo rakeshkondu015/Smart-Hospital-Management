@@ -10,22 +10,18 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-
 @WebServlet("/AdminLoginServlet")
 public class AdminLoginServlet extends HttpServlet {
-	protected void doPost(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+	protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
-        AdminDAO dao = new AdminDAO();
-        if (dao.login(req.getParameter("username"), req.getParameter("password"))) {
-            req.getSession().setAttribute("admin", "admin");
-            res.sendRedirect("adminDashboard.jsp");
-        } else {
-            req.setAttribute("msg", "Invalid Login");
-            req.getRequestDispatcher("adminLogin.jsp").forward(req, res);
-        }
-    }
-	
-	
-	
+		AdminDAO dao = new AdminDAO();
+		if (dao.login(req.getParameter("username"), req.getParameter("password"))) {
+			req.getSession().setAttribute("admin", "admin");
+			res.sendRedirect("adminDashboard.jsp");
+		} else {
+			req.setAttribute("msg", "Invalid Login");
+			req.getRequestDispatcher("adminLogin.jsp").forward(req, res);
+		}
+	}
+
 }

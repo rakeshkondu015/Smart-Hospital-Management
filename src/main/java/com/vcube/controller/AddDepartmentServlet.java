@@ -1,7 +1,5 @@
 package com.vcube.controller;
 
-
-
 import java.io.IOException;
 
 import com.vcube.dao.DepartmentDAO;
@@ -15,15 +13,13 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet("/AddDepartmentServlet")
 public class AddDepartmentServlet extends HttpServlet {
 
-    protected void doPost(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+	protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
-        String deptName = req.getParameter("departmentName");
+		String deptName = req.getParameter("departmentName");
 
-        DepartmentDAO dao = new DepartmentDAO();
-        dao.addDepartment(deptName);
+		DepartmentDAO dao = new DepartmentDAO();
+		dao.addDepartment(deptName);
 
-        res.sendRedirect("viewDepartments.jsp");
-    }
+		res.sendRedirect("viewDepartments.jsp");
+	}
 }
-

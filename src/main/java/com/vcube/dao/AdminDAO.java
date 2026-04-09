@@ -5,27 +5,25 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import com.vcube.utility.DBConnection;
 
-
 public class AdminDAO {
 
-    public boolean login(String username, String password) {
+	public boolean login(String username, String password) {
 
-        try {
-        	
-            Connection con = DBConnection.getConnection();
-           
-            PreparedStatement ps = con.prepareStatement("SELECT * FROM admin WHERE username=? AND password=?");
+		try {
 
-            ps.setString(1, username);
-            ps.setString(2, password);
+			Connection con = DBConnection.getConnection();
 
-            ResultSet rs = ps.executeQuery();
-            return rs.next();
+			PreparedStatement ps = con.prepareStatement("SELECT * FROM admin WHERE username=? AND password=?");
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return false;
-    }
+			ps.setString(1, username);
+			ps.setString(2, password);
+
+			ResultSet rs = ps.executeQuery();
+			return rs.next();
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return false;
+	}
 }
-

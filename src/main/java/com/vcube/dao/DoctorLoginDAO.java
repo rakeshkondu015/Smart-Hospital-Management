@@ -7,29 +7,24 @@ import java.sql.ResultSet;
 import com.vcube.utility.DBConnection;
 
 public class DoctorLoginDAO {
-	
-	    public int login(String email, String password) {
 
-	        try {
-	            Connection con = DBConnection.getConnection();
-	            PreparedStatement ps =
-	                con.prepareStatement(
-	                  "SELECT doctor_id FROM doctor WHERE email=? AND password=? AND status='ACTIVE'");
+	public int login(String email, String password) {
 
-	            ps.setString(1, email);
-	            ps.setString(2, password);
+		try {
+			Connection con = DBConnection.getConnection();
+			PreparedStatement ps = con
+					.prepareStatement("SELECT doctor_id FROM doctor WHERE email=? AND password=? AND status='ACTIVE'");
 
-	            ResultSet rs = ps.executeQuery();
-	            if (rs.next()) {
-	                return rs.getInt("doctor_id");
-	            }
-	        } catch (Exception e) {
-	            e.printStackTrace();
-	        }
-	        return 0;
-	    }
+			ps.setString(1, email);
+			ps.setString(2, password);
+
+			ResultSet rs = ps.executeQuery();
+			if (rs.next()) {
+				return rs.getInt("doctor_id");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return 0;
 	}
-
-
-   
-
+}

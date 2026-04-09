@@ -13,12 +13,10 @@ import jakarta.servlet.http.HttpServletResponse;
 @WebServlet("/DeleteDoctorServlet")
 public class DeleteDoctorServlet extends HttpServlet {
 
-	
-	protected void doGet(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+	protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
-        int id = Integer.parseInt(req.getParameter("id"));
-        new DoctorDAO().deleteDoctor(id);
-        res.sendRedirect("viewDoctors.jsp");
-    }
+		int id = Integer.parseInt(req.getParameter("id"));
+		new DoctorDAO().deleteDoctor(id);
+		res.sendRedirect("viewDoctors.jsp");
+	}
 }

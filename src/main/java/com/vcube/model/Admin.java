@@ -1,11 +1,11 @@
 package com.vcube.model;
 
 public class Admin {
-	
+
 	private int adminId;
-	
+
 	private String username;
-	
+
 	public Admin(int adminId, String username, String password) {
 		super();
 		this.adminId = adminId;
@@ -38,8 +38,5 @@ public class Admin {
 	public void setPassword(String password) {
 		this.password = password;
 	}
-	
-	
-	
 
 }

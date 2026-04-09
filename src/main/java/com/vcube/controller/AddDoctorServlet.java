@@ -12,22 +12,19 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 @WebServlet("/AddDoctorServlet")
-public class AddDoctorServlet extends HttpServlet{
-	
-	protected void doPost(HttpServletRequest req, HttpServletResponse res)
-            throws ServletException, IOException {
+public class AddDoctorServlet extends HttpServlet {
 
-        Doctor d = new Doctor();
-        d.setName(req.getParameter("name"));
-        d.setEmail(req.getParameter("email"));
-        d.setPassword(req.getParameter("password"));
-        d.setSpecialization(req.getParameter("specialization"));
-        d.setDepartmentId(Integer.parseInt(req.getParameter("departmentId")));
+	protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
 
-        new DoctorDAO().addDoctor(d);
-        res.sendRedirect("viewDoctors.jsp");
-    }
-	
-	
+		Doctor d = new Doctor();
+		d.setName(req.getParameter("name"));
+		d.setEmail(req.getParameter("email"));
+		d.setPassword(req.getParameter("password"));
+		d.setSpecialization(req.getParameter("specialization"));
+		d.setDepartmentId(Integer.parseInt(req.getParameter("departmentId")));
+
+		new DoctorDAO().addDoctor(d);
+		res.sendRedirect("viewDoctors.jsp");
+	}
 
 }
